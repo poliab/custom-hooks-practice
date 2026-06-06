@@ -1,73 +1,105 @@
-# React + TypeScript + Vite
+# Практика з кастомними хуками React (Custom Hooks Practice)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Цей проект створений для демонстрації та вивчення розробки кастомних хуків у React з використанням **TypeScript** та **Vite**. У ньому реалізовано декілька практичних прикладів кастомних хуків, які оптимізують стан та логіку компонентів.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Вміст проекту
 
-## React Compiler
+У проекті представлені два основних кастомних хука:
+1. **`useToggle`** — для роботи з булевими станами (увімкнено/вимкнено).
+2. **`useText`** — для керування текстовим станом та виконання базових операцій над ним.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Також створено 5 демонстраційних компонентів, що використовують ці хуки.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Кастомні хуки
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. `useToggle`
+Призначений для перемикання прапорців (boolean) та керування станом відображення, перемикачів тощо.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Сигнатура хука:**
+```typescript
+function useToggle(initialValue: boolean): {
+  isOn: boolean;
+  toggle: () => void;
+  setIsOn: (value: boolean) => void;
+  reset: () => void;
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+* **`isOn`**: поточний стан (`true` / `false`).
+* **`toggle`**: функція для зміни стану на протилежний.
+* **`setIsOn`**: функція для встановлення конкретного значення.
+* **`reset`**: повертає стан до початкового значення (`initialValue`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. `useText`
+Спрощує роботу з текстовими полями, формами та іншими текстовими даними.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Сигнатура хука:**
+```typescript
+function useText(initialText: string): {
+  text: string;
+  setText: (value: string | ((prev: string) => string)) => void;
+  clear: () => void;
+  toUpperCase: () => void;
+  toLowerCase: () => void;
+}
 ```
+
+* **`text`**: поточний рядок тексту.
+* **`setText`**: стандартний сетер стану.
+* **`clear`**: очищає текст (встановлює `""`).
+* **`toUpperCase`**: переводить весь текст у ВЕРХНІЙ РЕГІСТР.
+* **`toLowerCase`**: переводить весь текст у нижній регістр.
+
+---
+
+## 💻 Демонстраційні компоненти
+
+Всі компоненти об'єднані на сторінці [TogglePage](file:///Users/polinabondarenko/lesson/custom-hooks/src/App.tsx#L115):
+
+1. **`LightSwitch`** — класичний перемикач світла ("💡 Світло увімкнено" / "🌙 Світло вимкнено") за допомогою `useToggle`.
+2. **`VisibilityToggle`** — компонент для показу або приховання секретного повідомлення.
+3. **`NotificationSwitch`** — перемикач сповіщень з можливістю скидання до початкового значення (`reset`).
+4. **`TitleEditor`** — редагування заголовка статті за допомогою `useText` (переведення регістру, зміна та очищення).
+5. **`GreetingCard`** — картка привітання, яка демонструє роботу `useText` на практиці.
+
+---
+
+## 🛠️ Інструкція із запуску
+
+### 1. Встановлення залежностей
+Перед початком роботи переконайтеся, що у вас встановлено [Node.js](https://nodejs.org/). Запустіть команду для встановлення необхідних пакетів:
+```bash
+npm install
+```
+
+### 2. Локальний запуск (режим розробки)
+Для запуску локального сервера розробки виконайте:
+```bash
+npm run dev
+```
+Після цього відкрийте посилання, що з'явиться в терміналі (зазвичай `http://localhost:5173`).
+
+### 3. Збірка для продакшну
+Щоб згенерувати оптимізовані файли для продакшну у папку `dist`:
+```bash
+npm run build
+```
+
+### 4. Перевірка коду (Лінтер)
+Для запуску перевірки коду за допомогою ESLint виконайте:
+```bash
+npm run lint
+```
+
+---
+
+## 🗂️ Структура папок
+
+* `src/App.tsx` — містить кастомні хуки `useToggle` та `useText`, а також усі демо-компоненти.
+* `src/main.tsx` — точка входу React додатка, рендерить сторінку `TogglePage`.
+* `src/index.css` та `src/App.css` — стилізація елементів інтерфейсу.
+
