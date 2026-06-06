@@ -1,8 +1,8 @@
 import { useState } from "react"
 import './App.css'
  
-function useToggle(initialValue) {
-  const [isOn, setIsOn] = useState(initialValue)
+function useToggle(initialValue: boolean) {
+  const [isOn, setIsOn] = useState<boolean>(initialValue)
   const toggle = () => {
     setIsOn(!isOn)
   }
@@ -17,14 +17,14 @@ function useToggle(initialValue) {
   }
 }
 
-function useText(initialText) {
-  const [text, setText] = useState(initialText)
+function useText(initialText: string) {
+  const [text, setText] = useState<string>(initialText)
   const clear = () => setText('')
 
-  const toUpperCase = () => setText(prev =>
+  const toUpperCase = () => setText((prev: string) =>
     prev.toUpperCase()
   )
-  const toLowerCase = () => setText(prev =>
+  const toLowerCase = () => setText((prev: string) =>
     prev.toLowerCase()
   )
   return {
